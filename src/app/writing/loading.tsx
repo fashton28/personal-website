@@ -4,10 +4,10 @@ export default function WritingLoading() {
       <header className="shrink-0 px-5 pt-6 pb-4 sm:px-9">
         <div className="mx-auto max-w-[780px]">
           {/* Back link placeholder */}
-          <div className="h-4 w-16 animate-pulse rounded bg-white/5" />
+          <div className="h-4 w-16 animate-pulse rounded bg-panel2" />
           <div className="mt-3">
-            <div className="h-3 w-10 animate-pulse rounded bg-white/5" />
-            <div className="mt-2 h-6 w-24 animate-pulse rounded bg-white/5" />
+            <div className="h-3 w-10 animate-pulse rounded bg-panel2" />
+            <div className="mt-2 h-6 w-24 animate-pulse rounded bg-panel2" />
           </div>
         </div>
       </header>
@@ -21,8 +21,8 @@ export default function WritingLoading() {
                 i !== 2 ? "border-b border-border/40" : ""
               }`}
             >
-              <div className="h-4 w-48 animate-pulse rounded bg-white/5 sm:w-64" />
-              <div className="h-3 w-20 shrink-0 animate-pulse rounded bg-white/5" />
+              <div className="h-4 w-48 animate-pulse rounded bg-panel2 sm:w-64" />
+              <div className="h-3 w-20 shrink-0 animate-pulse rounded bg-panel2" />
             </li>
           ))}
         </ul>

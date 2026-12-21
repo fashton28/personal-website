@@ -82,7 +82,7 @@ export default function ProjectsPage() {
       {/* Back to home */}
       <Link
         href="/"
-        className="fixed left-5 top-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-[#131316]/70 px-3 py-1.5 text-[0.8rem] text-muted backdrop-blur-md transition-colors hover:text-text sm:left-9 sm:top-6"
+        className="fixed left-5 top-4 z-40 inline-flex h-9 items-center gap-1.5 text-[0.8rem] text-muted transition-colors hover:text-text sm:left-9 sm:top-6"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
         Home
@@ -98,7 +98,7 @@ export default function ProjectsPage() {
             aria-label={`Go to ${project.title}`}
             aria-current={i === active}
             className={`rounded-full transition-all duration-300 ${
-              i === active ? "h-6 w-1.5 bg-accent" : "h-1.5 w-1.5 bg-white/25 hover:bg-white/50"
+              i === active ? "h-6 w-1.5 bg-accent" : "h-1.5 w-1.5 bg-border hover:bg-muted"
             }`}
           />
         ))}
@@ -166,7 +166,7 @@ export default function ProjectsPage() {
                   }`}
                 >
                   {project.badge && (
-                    <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-soft backdrop-blur-sm">
+                    <span className="inline-flex items-center rounded-full border border-border bg-panel px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[color:var(--text-soft)]">
                       {project.badge}
                     </span>
                   )}
@@ -175,7 +175,7 @@ export default function ProjectsPage() {
                     {project.title}
                   </h2>
 
-                  <p className="max-w-[46ch] text-[0.98rem] leading-relaxed text-soft sm:text-[1.08rem]">
+                  <p className="max-w-[46ch] text-[0.98rem] leading-relaxed text-[color:var(--text-soft)] sm:text-[1.08rem]">
                     {project.summary}
                   </p>
 
@@ -183,7 +183,7 @@ export default function ProjectsPage() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-white/[0.06] px-3 py-1 text-[0.72rem] text-white/55"
+                        className="rounded-full bg-panel2 px-3 py-1 text-[0.72rem] text-[color:var(--text-soft)]"
                       >
                         {tag}
                       </span>
@@ -215,7 +215,7 @@ export default function ProjectsPage() {
                   type="button"
                   onClick={() => goTo(1)}
                   aria-label="Next project"
-                  className={`absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-white/40 transition-opacity duration-500 hover:text-white/70 ${
+                  className={`absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-muted transition-opacity duration-500 hover:text-text ${
                     active === 0 ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                 >

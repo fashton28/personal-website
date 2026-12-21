@@ -1,18 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { Clock3 } from "lucide-react";
+import type { ReactNode } from "react";
 
 const EMAIL = "fashton502@gmail.com";
 
 interface HeaderSectionProps {
-  clockLabel: string;
   copied: boolean;
+  /** Visual banner rendered above the name. */
+  banner?: ReactNode;
 }
 
-export function HeaderSection({ clockLabel, copied }: HeaderSectionProps) {
+export function HeaderSection({ copied, banner }: HeaderSectionProps) {
   return (
-    <header id="header" className="relative space-y-3" aria-labelledby="header-title">
+    <header id="header" className="relative space-y-3 pt-12" aria-labelledby="header-title">
       <style jsx>{`
         .rotate-on-hover-parent:hover .rotate-on-hover {
           transform: rotate(45deg);
@@ -25,12 +26,7 @@ export function HeaderSection({ clockLabel, copied }: HeaderSectionProps) {
           font-weight: bold;
         }
       `}</style>
-      <div className="flex items-center justify-between">
-        <p className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
-          <Clock3 className="h-3 w-3" />
-          {clockLabel}
-        </p>
-      </div>
+      {banner}
 
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -52,10 +48,10 @@ export function HeaderSection({ clockLabel, copied }: HeaderSectionProps) {
               CS @
               <span className="flex items-center gap-1">
                 <Image
-                  src="/penn.png"
+                  src="/penn-shield.png"
                   alt="UPenn"
-                  width={20}
-                  height={20}
+                  width={15}
+                  height={17}
                   style={{ display: "inline", verticalAlign: "-0.2em" }}
                   draggable={false}
                 />
@@ -73,14 +69,14 @@ export function HeaderSection({ clockLabel, copied }: HeaderSectionProps) {
             <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
               <span className="ml-1 text-[0.65rem]">↳</span>
               <span>
-                worked on <span className="font-semibold" style={{ color: "#ff66c4", fontWeight: "bold" }}><b>agents for interview prep</b></span> (Built for the <i>AI Presidential Challenge</i>)
+                worked on <b className="text-text">agents for interview prep</b> (Built for the <i>AI Presidential Challenge</i>)
               </span>
             </li>
             <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
               <span className="ml-1 text-[0.65rem]">↳</span>
               <span>
                 shipped a product in &lt; 8 hours in front of{" "}
-                <span className="font-semibold" style={{ color: "#ff66c4", fontWeight: "bold" }}><b>Miami VCs</b></span>
+                <b className="text-text">Miami VCs</b>
               </span>
             </li>
             <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
@@ -100,15 +96,15 @@ export function HeaderSection({ clockLabel, copied }: HeaderSectionProps) {
             <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
               <span className="ml-1 text-[0.65rem]">↳</span>
               <span>
-                Founded <span aria-hidden>🛍</span>{" "}
-                <span className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline">marketing company </span>
+                Founded{" "}
+                <span className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline">marketing company</span>{" "}
                 at 15
               </span>
             </li>
             <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
               <span className="ml-1 text-[0.65rem]">↳</span>
               <span>
-                Check out <span aria-hidden>🧪</span>{" "}
+                Check out{" "}
                 <a
                   href="https://github.com/fashton28/mux"
                   className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline"
@@ -122,7 +118,7 @@ export function HeaderSection({ clockLabel, copied }: HeaderSectionProps) {
             <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
               <span className="ml-1 text-[0.65rem]">↳</span>
               <span>
-                Research <span aria-hidden>🎓</span>{" "}
+                Research{" "}
                 <span className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline">NASA ORBIT</span>
               </span>
             </li>

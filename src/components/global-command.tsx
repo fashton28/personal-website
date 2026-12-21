@@ -108,13 +108,9 @@ export function GlobalCommand({ posts }: { posts: PostMeta[] }) {
       }
     };
 
-    const onOpenRequest = () => setOpen(true);
-
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("open-command-palette", onOpenRequest);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("open-command-palette", onOpenRequest);
     };
   }, []);
 
