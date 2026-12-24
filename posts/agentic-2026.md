@@ -1,7 +1,7 @@
 ---
 title: "My Summer 2026 Agentic Engineering Workflow"
 date: "2026-06-23"
-summary: "my personal setup, the tools i've been using, and running agents effeciently"
+summary: "my personal setup, the tools i've been using, and running agents efficiently"
 icon: "/penn.png"
 iconSize: 64
 ---

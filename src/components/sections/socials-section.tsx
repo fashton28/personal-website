@@ -12,19 +12,19 @@ export const socialLinks: SocialLinkItem[] = [
   {
     id: "social-x",
     label: "X.com",
-    value: "@jacob",
+    value: "@FabianBuiltIt",
     href: "https://x.com/FabianBuiltIt"
   },
   {
     id: "social-github",
     label: "GitHub",
-    value: "@jv",
+    value: "@fashton28",
     href: "https://github.com/fashton28"
   },
   {
     id: "social-linkedin",
     label: "LinkedIn",
-    value: "/in/jacobvos",
+    value: "/in/fabian-ashton",
     href: "https://www.linkedin.com/in/fabian-ashton-b21b772ba/"
   }
 ];

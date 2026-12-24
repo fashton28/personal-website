@@ -11,126 +11,79 @@ interface HeaderSectionProps {
   banner?: ReactNode;
 }
 
+const before = [
+  "Started a marketing company at 15",
+  "Founded The Codepreneur Network to teach coding and entrepreneurship across South America"
+];
+
+function OutLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-2 transition-colors hover:text-text"
+    >
+      {children}
+    </a>
+  );
+}
+
+function Row({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
+      <span aria-hidden className="ml-1 text-[0.65rem]">↳</span>
+      <span>{children}</span>
+    </li>
+  );
+}
+
+function Group({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <section className="space-y-1">
+      <h2 className="font-mono text-[0.78rem] italic text-[color:var(--text-soft)]">{label}</h2>
+      <ul className="space-y-0.5">{children}</ul>
+    </section>
+  );
+}
+
 export function HeaderSection({ copied, banner }: HeaderSectionProps) {
   return (
     <header id="header" className="relative space-y-3 pt-12" aria-labelledby="header-title">
-      <style jsx>{`
-        .rotate-on-hover-parent:hover .rotate-on-hover {
-          transform: rotate(45deg);
-        }
-        .rotate-on-hover {
-          transition: transform 0.2s;
-          display: inline-block;
-        }
-        .bold-underline {
-          font-weight: bold;
-        }
-      `}</style>
       {banner}
 
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h1
-            id="header-title"
-            className="inline-flex items-center gap-2 text-[1.55rem] font-semibold tracking-tight text-text sm:text-[1.7rem]"
-          >
-            Fabian Ashton
-          </h1>
-          <p className="mt-0.5 text-[0.92rem] text-muted">freshman</p>
+      <div>
+        <h1 id="header-title" className="text-[1.55rem] font-semibold tracking-tight text-text sm:text-[1.7rem]">
+          Fabian Ashton
+        </h1>
+        <div className="mt-2 max-w-[62ch] space-y-2 text-[0.95rem] leading-relaxed text-[color:var(--text-body)]">
+          <p>
+            I&apos;m a freshman at{" "}
+            <span className="whitespace-nowrap">
+              <Image src="/penn-shield.png" alt="" width={14} height={16} className="mr-1 inline align-[-0.15em]" draggable={false} />
+              Penn
+            </span>{" "}
+            interested in open source software, the web, physical AI, and low-level systems.
+          </p>
+          <p>I care about hard problems whose solutions move humanity forward.</p>
         </div>
       </div>
 
-      <div className="space-y-2.5 text-[0.85rem] leading-relaxed text-[color:var(--text-body)]">
-        <ul className="space-y-1">
-          <li className="flex gap-2 rotate-on-hover-parent">
-            <span className="ml-1 text-[0.65rem] rotate-on-hover">■</span>
-            <span className="flex items-center gap-1">
-              CS @
-              <span className="flex items-center gap-1">
-                <Image
-                  src="/penn-shield.png"
-                  alt="UPenn"
-                  width={15}
-                  height={17}
-                  style={{ display: "inline", verticalAlign: "-0.2em" }}
-                  draggable={false}
-                />
-                <span className="underline underline-offset-2 decoration-[color:var(--underline)]">University of Pennsylvania</span>
-              </span>
-            </span>
-          </li>
-        </ul>
-
-        <div className="space-y-1">
-          <p className="font-mono text-[0.78rem] italic text-[color:var(--text-soft)]">
-            • what I&apos;ve been building:
-          </p>
-          <ul className="space-y-0.5">
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>
-                worked on <b className="text-text">agents for interview prep</b> (Built for the <i>AI Presidential Challenge</i>)
-              </span>
-            </li>
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>
-                shipped a product in &lt; 8 hours in front of{" "}
-                <b className="text-text">Miami VCs</b>
-              </span>
-            </li>
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>did it again with another product (got engineering offers & VC inbound interest)</span>
-            </li>
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>working on infra for agents and <a href="https://tryhubble.org/" target="_blank" className="underline">edtech</a></span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="space-y-1">
-          <p className="font-mono text-[0.78rem] italic text-[color:var(--text-soft)]">• previously:</p>
-          <ul className="space-y-0.5">
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>
-                Founded{" "}
-                <span className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline">marketing company</span>{" "}
-                at 15
-              </span>
-            </li>
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>
-                Check out{" "}
-                <a
-                  href="https://github.com/fashton28/mux"
-                  className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Mux
-                </a>
-              </span>
-            </li>
-            <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
-              <span className="ml-1 text-[0.65rem]">↳</span>
-              <span>
-                Research{" "}
-                <span className="underline underline-offset-2 decoration-[color:var(--underline)] bold-underline">NASA ORBIT</span>
-              </span>
-            </li>
-          </ul>
-        </div>
+      <div className="space-y-3 text-[0.85rem] leading-relaxed text-[color:var(--text-body)]">
+        <Group label="currently">
+          <Row>Incoming @ AWS, Summer 2027</Row>
+          <Row>
+            Working on <OutLink href="https://tryhubble.org">edtech</OutLink> products
+          </Row>
+        </Group>
+        <Group label="before">{before.map((text) => <Row key={text}>{text}</Row>)}</Group>
       </div>
 
       <p className="inline-flex items-center gap-2 text-[0.88rem] text-muted">
         Press
         <kbd className="rounded-md border border-border bg-panel2 px-1.5 py-0.5 font-mono text-[0.65rem] text-[color:var(--text-kbd)]">C</kbd>
         to copy my email
-        <span className="text-accent">{copied ? "(copied)" : ""}</span>
+        <span role="status" className="text-accent">{copied ? "(copied)" : ""}</span>
       </p>
     </header>
   );
