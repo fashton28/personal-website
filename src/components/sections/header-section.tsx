@@ -16,19 +16,6 @@ const before = [
   "Founded The Codepreneur Network to teach coding and entrepreneurship across South America"
 ];
 
-function OutLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline underline-offset-2 transition-colors hover:text-text"
-    >
-      {children}
-    </a>
-  );
-}
-
 function Row({ children }: { children: ReactNode }) {
   return (
     <li className="flex gap-2 pl-3 transition-transform duration-200 hover:translate-x-1">
@@ -72,9 +59,7 @@ export function HeaderSection({ copied, banner }: HeaderSectionProps) {
       <div className="space-y-3 text-[0.85rem] leading-relaxed text-[color:var(--text-body)]">
         <Group label="currently">
           <Row>Incoming @ AWS, Summer 2027</Row>
-          <Row>
-            Working on <OutLink href="https://tryhubble.org">edtech</OutLink> products
-          </Row>
+          <Row>Working on edtech products</Row>
         </Group>
         <Group label="before">{before.map((text) => <Row key={text}>{text}</Row>)}</Group>
       </div>
