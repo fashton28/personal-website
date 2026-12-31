@@ -1,0 +1,450 @@
+/* Tables and the inline figures of blog posts (posts/figures/<slug>/*.html). Everything else is .prose in globals.css. */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  margin: 1.5em 0;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6em 1em 0.6em 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.prose > table td:first-child {
+  white-space: nowrap;
+}
+.prose th {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.prose .fig {
+  --fig-1: #1e8cc7;
+  --fig-2: #f47230;
+  --fig-digit: #176f9e;
+  --fig-wash: #e3f1f9;
+  margin: 2em 0;
+}
+:root[data-theme="dark"] .prose .fig {
+  --fig-2: #e76624;
+  --fig-digit: #2db6ff;
+  --fig-wash: #0d2635;
+}
+.prose .fig-title {
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 0.75em;
+}
+.prose .fig figcaption {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 0.9em;
+}
+.prose .fig-body {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.25em;
+}
+.prose .fig ul,
+.prose .fig ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.prose .fig li {
+  margin: 0;
+}
+.prose .fig p {
+  margin: 0;
+}
+.prose .fig .fig-title {
+  margin-bottom: 0.75em;
+}
+.prose .fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.prose .fig video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #0f1114;
+}
+.prose .fig .ink {
+  color: var(--color-text);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.prose .fig button {
+  margin-top: 1em;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--text-body);
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+.prose .fig button:hover {
+  background: var(--color-panel-2);
+}
+.prose .fig :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* One sentence in several hands */
+.prose .fig .hands li {
+  display: grid;
+  grid-template-columns: 1fr 9.5rem;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.prose .fig .hands li:first-child {
+  padding-top: 0;
+}
+.prose .fig .hands li:first-child .ink {
+  color: var(--fig-1);
+}
+.prose .fig .hands span,
+.prose .fig .turns span {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* A word next to its digits */
+.prose .fig .format {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+.prose .fig .format ol {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+.prose .fig .format li {
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+}
+.prose .fig .format li span {
+  display: inline-block;
+  margin-right: 0.6em;
+}
+.prose .fig .format b {
+  color: var(--fig-digit);
+  font-weight: 500;
+}
+.prose .fig .format i {
+  font-style: normal;
+}
+.prose .fig .format li.on {
+  background: var(--fig-wash);
+}
+.prose .fig .format path.on {
+  stroke: var(--fig-1);
+}
+
+/* Dropping points */
+.prose .fig .thin svg {
+  max-height: 320px;
+}
+.prose .fig .thin .raw {
+  stroke: var(--color-border);
+  stroke-width: 9;
+}
+.prose .fig .thin .cut {
+  stroke-width: 2.5;
+}
+.prose .fig .thin circle {
+  fill: var(--fig-1);
+}
+.prose .fig .control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+}
+.prose .fig .control input {
+  flex: 1 1 160px;
+  height: 28px;
+  accent-color: var(--fig-1);
+}
+.prose .fig .control output {
+  min-width: 14.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A training conversation */
+.prose .fig .turns li {
+  display: grid;
+  grid-template-columns: 1fr 9.5rem;
+  gap: 0.4rem 1.25rem;
+  align-items: center;
+}
+.prose .fig .turns li + li {
+  margin-top: 1.1rem;
+}
+.prose .fig .turns .ask {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+.prose .fig .turns .ask b {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.prose .fig .turns .ans {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background: var(--fig-wash);
+}
+
+/* Charts */
+.prose .fig .plot {
+  position: relative;
+}
+.prose .fig .chart text {
+  fill: var(--color-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.prose .fig .chart .val {
+  fill: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.prose .fig .gridline {
+  stroke: var(--color-border);
+}
+.prose .fig .ref {
+  stroke: var(--color-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.prose .fig .cross {
+  stroke: var(--color-muted);
+  visibility: hidden;
+}
+.prose .fig polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.prose .fig polyline.s1 {
+  stroke: var(--fig-1);
+}
+.prose .fig polyline.s2 {
+  stroke: var(--fig-2);
+}
+.prose .fig .chart circle {
+  stroke: var(--color-panel);
+  stroke-width: 2;
+}
+.prose .fig circle.s1 {
+  fill: var(--fig-1);
+}
+.prose .fig circle.s2 {
+  fill: var(--fig-2);
+}
+.prose .fig .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+}
+.prose .fig .legend i {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.prose .fig .legend .s1 {
+  background: var(--fig-1);
+}
+.prose .fig .legend .s2 {
+  background: var(--fig-2);
+}
+.prose .fig .tip {
+  position: absolute;
+  z-index: 2;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.prose .fig summary {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.prose .fig details table {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+}
+.prose .fig .bar {
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.prose .fig .bar span {
+  flex: 0 0 7.25rem;
+  color: var(--color-muted);
+}
+.prose .fig .bar i {
+  flex: none;
+  width: calc((100% - 11rem) * var(--v));
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  background: var(--fig-1);
+}
+.prose .fig .bar b {
+  margin-left: 0.6rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Real handwriting next to two versions of the model */
+.prose .fig-before-after table {
+  margin: 0;
+}
+.prose .fig-before-after td {
+  width: 28%;
+  vertical-align: middle;
+}
+.prose .fig-before-after th[scope] {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  vertical-align: middle;
+}
+.prose .fig-before-after tr:last-child > * {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Attempts and pieces */
+.prose .fig .attempts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.prose .fig .attempts li {
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+}
+.prose .fig .attempts .ink {
+  color: var(--color-muted);
+}
+.prose .fig .attempts .best {
+  background: var(--fig-wash);
+  box-shadow: 0 0 0 2px var(--fig-1);
+}
+.prose .fig .attempts .best .ink {
+  color: var(--color-text);
+}
+.prose .fig .pieces {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+.prose .fig .pieces li {
+  text-align: center;
+}
+.prose .fig .joined {
+  max-width: 360px;
+  margin: 1.25rem auto 0;
+}
+
+@media (max-width: 600px) {
+  .prose .fig-body {
+    padding: 1em;
+  }
+  .prose .fig .format {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .prose .fig .format svg {
+    max-width: 200px;
+  }
+  .prose .fig .hands li,
+  .prose .fig .turns li {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+  .prose .fig .attempts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .prose .fig .pieces {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .prose .fig .chart text {
+    font-size: 21px;
+  }
+  .prose .fig .chart .val {
+    font-size: 22px;
+  }
+  .prose .fig .chart .odd {
+    display: none;
+  }
+  .prose .fig-before-after :is(table, tbody) {
+    display: block;
+  }
+  .prose .fig-before-after tr {
+    display: grid;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .prose .fig-before-after tr:first-child {
+    display: none;
+  }
+  .prose .fig-before-after tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .prose .fig-before-after :is(th[scope], td) {
+    width: auto;
+    padding: 0.25rem 0;
+    border: 0;
+  }
+  .prose .fig-before-after td {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .prose .fig-before-after td::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+}

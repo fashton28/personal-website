@@ -29,6 +29,7 @@ const serif = EB_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fashton.co"),
   title: "Fabian Ashton",
   description: "Freshman at Penn interested in open source software, the web, physical AI, and low-level systems."
 };

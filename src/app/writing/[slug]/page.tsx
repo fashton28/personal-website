@@ -3,7 +3,9 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 
+import { PostFigures } from "@/components/post-figures";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/posts";
+import "./figures.css";
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -12,7 +14,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  return { title: `${post.title} — Fabian Ashton` };
+  return {
+    title: `${post.title} — Fabian Ashton`,
+    description: post.summary,
+    openGraph: { type: "article", title: post.title, description: post.summary, images: post.image },
+    twitter: { card: post.image ? "summary_large_image" : "summary" }
+  };
 }
 
 const formatDate = (iso: string) =>
@@ -65,6 +72,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           className="prose mt-8"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
+        <PostFigures key={slug} />
       </div>
     </div>
   );
