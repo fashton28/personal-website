@@ -2,8 +2,6 @@
 title: "Teaching a Language Model to Copy Handwriting"
 date: "2026-12-31"
 summary: "training inkling 2 mini to write by hand in anyone's style, including mine"
-icon: "/penn.png"
-iconSize: 64
 image: "/writing/copying-handwriting/poster.jpg"
 ---
 
